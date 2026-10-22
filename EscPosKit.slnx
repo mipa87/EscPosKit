@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/docs/">
+    <File Path="CONTRIBUTING.md" />
     <File Path="README.md" />
+    <File Path="TODO.md" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/ConsoleTest/ConsoleTest.csproj" />

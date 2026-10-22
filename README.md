@@ -154,7 +154,7 @@ Every method of `ICommandEmitter` and the ESC/POS command it emits. Commands not
 | `MemoryPrinter` | Collects the bytes in memory, for tests or for your own transport. |
 | `DirectPrinter` | Fluent wrapper over an emitter and a printer: chain commands and send them with one call. |
 
-The transports are carried over from the original project. Network, serial and Samba transports are verified by compilation and unit tests here, not on hardware; the command emitter is verified on Epson TM-T88 and TM-m30 printers.
+The transports are carried over from the original project. The command emitter and the network and Samba transports are verified on Epson TM-T88 and TM-m30 printers; the serial and file transports only by compilation and unit tests.
 
 `NetworkPrinter` keeps the connection open and raises `StatusChanged` once automatic status back is enabled:
 
@@ -185,6 +185,8 @@ USB printers are used through a virtual COM port. On Linux and macOS the OS expo
 Requires the .NET SDK pinned in `global.json`. `dotnet build EscPosKit.slnx`, `dotnet test EscPosKit.slnx`. Formatting is enforced by CSharpier and `dotnet format whitespace` (`dotnet tool restore` first). The console sample in `samples/ConsoleTest` prints test pages to a real printer.
 
 Releases are cut by pushing a tag `vX.Y.Z` (or `vX.Y.Z-rc.N` for a prerelease); the version comes from the tag through MinVer and the workflow publishes both packages to nuget.org.
+
+The PR and release flow is in [CONTRIBUTING.md](CONTRIBUTING.md); known gaps are in [TODO.md](TODO.md).
 
 ## Credits and license
 
